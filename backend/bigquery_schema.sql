@@ -3,13 +3,13 @@
 -- (or paste into the BigQuery console). Already set to civicpulse-hackathon —
 -- change every occurrence below if you rename the project.
 
-CREATE SCHEMA IF NOT EXISTS `civicpulse-hackathon.civicpulse`
+CREATE SCHEMA IF NOT EXISTS `civicpulse-hackathon-501506.civicpulse`
 OPTIONS (location = 'US'); -- match whatever region your other services use
 
 -- Mirrors Firestore's `reports` collection, one row per report.
 -- Partitioned by day and clustered by ward+category since nearly every
 -- dashboard and training query filters on both.
-CREATE TABLE IF NOT EXISTS `civicpulse-hackathon.civicpulse.reports` (
+CREATE TABLE IF NOT EXISTS `civicpulse-hackathon-501506.civicpulse.reports` (
   report_id                 STRING    NOT NULL,
   description                STRING,
   category                   STRING    NOT NULL,  -- pothole | streetlight | garbage | water | other
@@ -34,7 +34,7 @@ CLUSTER BY ward, category;
 -- Reference table for ward metadata + centroid, used for nearest-ward
 -- assignment at ingestion time. Swap for real polygons (GEOGRAPHY type +
 -- ST_CONTAINS) if you have actual ward boundary GeoJSON for your city.
-CREATE TABLE IF NOT EXISTS `civicpulse-hackathon.civicpulse.wards` (
+CREATE TABLE IF NOT EXISTS `civicpulse-hackathon-501506.civicpulse.wards` (
   ward_id     STRING  NOT NULL,
   name        STRING  NOT NULL,
   center_lat  FLOAT64 NOT NULL,
@@ -44,7 +44,7 @@ CREATE TABLE IF NOT EXISTS `civicpulse-hackathon.civicpulse.wards` (
 -- Small grounding corpus for the RAG chat: municipal SLA / escalation
 -- policy text. BigQuery is the source of truth; this gets embedded
 -- separately into Chroma as the serving vector index.
-CREATE TABLE IF NOT EXISTS `civicpulse-hackathon.civicpulse.policy_docs` (
+CREATE TABLE IF NOT EXISTS `civicpulse-hackathon-501506.civicpulse.policy_docs` (
   doc_id           STRING NOT NULL,
   department        STRING,
   title              STRING,
@@ -54,7 +54,7 @@ CREATE TABLE IF NOT EXISTS `civicpulse-hackathon.civicpulse.policy_docs` (
 
 -- Pre-aggregated daily counts so dashboard charts aren't rescanning raw
 -- rows on every page load.
-CREATE MATERIALIZED VIEW IF NOT EXISTS `civicpulse-hackathon.civicpulse.daily_category_counts` AS
+CREATE MATERIALIZED VIEW IF NOT EXISTS `civicpulse-hackathon-501506.civicpulse.daily_category_counts` AS
 SELECT
   DATE(created_at) AS day,
   ward,
@@ -62,7 +62,7 @@ SELECT
   COUNT(*) AS report_count,
   AVG(severity) AS avg_severity,
   COUNTIF(status = 'resolved') AS resolved_count
-FROM `civicpulse-hackathon.civicpulse.reports`
+FROM `civicpulse-hackathon-501506.civicpulse.reports`
 GROUP BY day, ward, category;
 
 -- Prediction model — a later step, not run yet. Train once you have
