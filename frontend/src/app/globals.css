@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+/*
+  Tailwind v4 uses CSS-based config instead of tailwind.config.js —
+  anything under @theme becomes a utility automatically. So
+  --color-concrete generates bg-concrete / text-concrete / border-concrete,
+  and --font-display generates the font-display utility.
+*/
+@theme {
+  --color-concrete: #eaeae4; /* page background */
+  --color-ink: #1c1e1b; /* primary text, dark surfaces */
+  --color-paper: #ffffff; /* card surfaces */
+  --color-hazard: #f2a900; /* the one accent — used only for the primary CTA */
+  --color-slate: #6b7280; /* category mark: roads / potholes */
+  --color-moss: #4c7a4c; /* category mark: waste */
+  --color-utility: #2e6da6; /* category mark: water */
+  --color-ember: #c1392b; /* category mark: streetlight/electric + high-severity */
+
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --animate-stamp-in: stamp-in 220ms ease-out;
+}
+
+@keyframes stamp-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) rotate(-1.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+body {
+  font-family: var(--font-body);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-stamp-in {
+    animation: none;
+  }
+}

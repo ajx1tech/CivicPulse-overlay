@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Public read for a citizen-facing transparency map + the officials
+    // dashboard. All writes happen through the backend's Admin SDK, which
+    // bypasses these rules entirely — `allow write: if false` here just
+    // blocks *direct* client writes, which we never want: category,
+    // severity, and department come from the classifier, not the client.
+    match /reports/{reportId} {
+      allow read: if true;
+      allow write: if false;
+
+      match /events/{eventId} {
+        allow read: if true;
+        allow write: if false;
+      }
+    }
+
+    match /wards/{wardId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Officials can read only their own profile document.
+    match /officials/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+  }
+}

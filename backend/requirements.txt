@@ -1,0 +1,13 @@
+fastapi>=0.115
+uvicorn[standard]>=0.32
+python-multipart>=0.0.9
+python-dotenv>=1.0
+google-genai>=0.3
+google-cloud-firestore>=2.19
+google-cloud-storage>=2.18
+google-cloud-bigquery[pandas]>=3.25
+pydantic>=2.9
+chromadb>=0.5
+scikit-learn>=1.5
+joblib>=1.4
+firebase-admin>=6.5
